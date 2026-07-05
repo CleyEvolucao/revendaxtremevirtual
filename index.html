@@ -1,0 +1,1787 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Xtreme | Xtreme + Virtual Play para Revendedores</title>
+  <meta name="description" content="Plataforma profissional para revendedores com dois servidores: Xtreme e Virtual Play, painel inteligente, suporte ativo, modelo pré-pago e pós-pago por ativos.">
+  <meta name="theme-color" content="#080b12">
+
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=EWW9KDBnK3wU0cvIdhWYMnYxvLSn9Hm1hb2eudoWEvRLMVFEGANjY4_sWY6yfq0HuKxJn2Kyjit_yAkNCu8Riw" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9yZXZlbmRhc3VwZXJ4dHJlbWUudmVyY2VsLmFwcC8"/><script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+    }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'SEU_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=SEU_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --x-blue: #1a6fff;
+      --x-blue-bright: #3d8bff;
+      --x-red: #ff1a2e;
+      --x-red-bright: #ff3d4f;
+      --x-gold: #ffc300;
+      --x-dark: #080b12;
+      --x-dark2: #0d1220;
+      --x-dark3: #111827;
+      --x-card: rgba(255,255,255,0.04);
+      --x-border: rgba(255,255,255,0.08);
+      --x-glow-blue: 0 0 40px rgba(26,111,255,0.35);
+      --x-glow-red: 0 0 40px rgba(255,26,46,0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--x-dark);
+      color: #e8eaf0;
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* OTIMIZAÇÃO: NOISE OVERLAY - Removido filtro SVG pesado, substituído por gradiente ultraleve */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 4px 4px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* ===== POPUP (TAMANHO IDEAL DESKTOP + MOBILE) ===== */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s ease;
+      padding: 24px;
+    }
+    .popup-overlay.active {
+      background: rgba(0,0,0,0.85);
+      opacity: 1;
+      pointer-events: all;
+    }
+    .popup-container {
+      position: relative;
+      width: min(720px, 92vw);
+      max-height: min(78vh, 720px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.3) rotate(-15deg);
+      opacity: 0;
+      transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    .popup-overlay.active .popup-container {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+
+    .popup-image {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 12px;
+      /* OTIMIZAÇÃO: Redução da sobrecarga da GPU na animação de sombras */
+      animation: popupPulse 3s ease-in-out infinite;
+    }
+    @keyframes popupPulse {
+      0%, 100% {
+        box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        transform: translateY(0);
+      }
+      50% {
+        box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+        transform: translateY(-8px);
+      }
+    }
+
+    .popup-close {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--x-red), var(--x-red-bright));
+      border: 3px solid #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #fff;
+      font-weight: bold;
+      transition: all 0.3s;
+      box-shadow: 0 5px 20px rgba(255,26,46,0.5);
+      z-index: 10;
+    }
+    .popup-close:hover {
+      transform: rotate(90deg) scale(1.1);
+      box-shadow: 0 8px 30px rgba(255,26,46,0.8);
+    }
+
+    /* PARTÍCULAS */
+    .popup-particles {
+      position: absolute;
+      inset: -50%;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--x-blue-bright);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particleFloat 3s ease-out infinite;
+    }
+    .particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; background: var(--x-blue); }
+    .particle:nth-child(2) { top: 40%; left: 80%; animation-delay: 0.5s; background: var(--x-red); }
+    .particle:nth-child(3) { top: 60%; left: 30%; animation-delay: 1s; background: var(--x-gold); }
+    .particle:nth-child(4) { top: 80%; left: 70%; animation-delay: 1.5s; background: var(--x-blue-bright); }
+    .particle:nth-child(5) { top: 30%; left: 50%; animation-delay: 2s; background: var(--x-red-bright); }
+    .particle:nth-child(6) { top: 70%; left: 15%; animation-delay: 2.5s; background: var(--x-blue); }
+    @keyframes particleFloat {
+      0% { opacity: 0; transform: translateY(0) scale(0); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+    }
+
+    /* OTIMIZAÇÃO: AMBIENT GLOWS - Sem "filter: blur()" destrutivo para a CPU */
+    .ambient {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ambient-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(26,111,255,0.15) 0%, transparent 60%); top: -200px; left: -100px; }
+    .ambient-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(255,26,46,0.12) 0%, transparent 60%); top: 30%; right: -150px; }
+    .ambient-3 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(26,111,255,0.10) 0%, transparent 60%); bottom: 10%; left: 10%; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(8,11,18,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--x-border);
+    }
+    .nav-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, var(--x-blue-bright), #fff 60%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-logo span {
+      background: linear-gradient(135deg, var(--x-red), var(--x-red-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-cta {
+      background: var(--x-blue);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .nav-cta:hover { background: var(--x-blue-bright); transform: translateY(-1px); }
+
+    /* SECTIONS */
+    section { position: relative; z-index: 1; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 24px 80px;
+      background: linear-gradient(180deg, #080b12 0%, #0a0f1e 100%);
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(26,111,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,111,255,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+    }
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--x-blue-bright);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--x-blue);
+    }
+    .hero-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+    .hero-headline .line1 { display: block; color: #fff; }
+    .hero-headline .line2 {
+      display: block;
+      background: linear-gradient(90deg, var(--x-blue), var(--x-blue-bright), #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-headline .line3 {
+      display: block;
+      background: linear-gradient(90deg, var(--x-red), var(--x-red-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.55);
+      max-width: 580px;
+      margin: 24px auto 40px;
+      line-height: 1.7;
+    }
+    .hero-sub strong { color: rgba(255,255,255,0.9); }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--x-blue), #0055cc);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      text-decoration: none;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      box-shadow: 0 0 30px rgba(26,111,255,0.4);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s;
+    }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(26,111,255,0.6); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 16px 28px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: all 0.3s;
+    }
+    .btn-secondary:hover { border-color: var(--x-blue); color: var(--x-blue-bright); }
+
+    /* HERO STATS */
+    .hero-stats {
+      display: flex;
+      gap: 0;
+      justify-content: center;
+      flex-wrap: wrap;
+      border: 1px solid var(--x-border);
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(10px);
+    }
+    .stat-item {
+      padding: 20px 36px;
+      text-align: center;
+      border-right: 1px solid var(--x-border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--x-blue-bright);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* ===== URGENCY BANNER ===== */
+    .urgency-banner {
+      background: linear-gradient(90deg, var(--x-red) 0%, #cc0011 50%, var(--x-red) 100%);
+      background-size: 200% 100%;
+      animation: slideGrad 3s linear infinite;
+      padding: 14px 20px;
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      position: relative;
+      z-index: 10;
+    }
+    @keyframes slideGrad {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* ===== PROBLEMA ===== */
+    #problema { padding: 100px 24px; background: var(--x-dark2); }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--x-red);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .section-title em { font-style: normal; color: var(--x-blue-bright); }
+    .section-desc {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.5);
+      max-width: 560px;
+      margin-bottom: 56px;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--x-border);
+      border: 1px solid var(--x-border);
+    }
+    .pain-card {
+      background: var(--x-dark2);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .pain-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--x-red);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s;
+    }
+    .pain-card:hover { background: rgba(255,26,46,0.05); }
+    .pain-card:hover::before { transform: scaleY(1); }
+    .pain-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+    .pain-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .pain-text { font-size: 0.9rem; color: rgba(255,255,255,0.4); line-height: 1.6; }
+
+    /* ===== VIRADA ===== */
+    .virada-section {
+      padding: 80px 24px;
+      background: linear-gradient(180deg, var(--x-dark2), var(--x-dark));
+      text-align: center;
+    }
+    .virada-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.3;
+    }
+    .virada-text strong { color: var(--x-gold); font-weight: 800; }
+
+    /* ===== SOLUÇÃO / MODELO ===== */
+    #modelo { padding: 100px 24px; background: var(--x-dark); }
+    .modelo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--x-border);
+      margin-top: 56px;
+    }
+    @media (max-width: 768px) { .modelo-grid { grid-template-columns: 1fr; } }
+    .modelo-card { background: var(--x-dark); padding: 40px 36px; position: relative; }
+    .modelo-card.featured {
+      background: linear-gradient(135deg, rgba(26,111,255,0.08), rgba(8,11,18,0.95));
+      border: 1px solid rgba(26,111,255,0.3);
+    }
+    .modelo-badge {
+      display: inline-block;
+      background: var(--x-blue);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      margin-bottom: 16px;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+    .modelo-badge.gold { background: var(--x-gold); color: var(--x-dark); }
+    .modelo-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .modelo-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--x-blue-bright);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .modelo-price-label { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 28px; }
+    .modelo-features { list-style: none; margin-bottom: 32px; }
+    .modelo-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.65);
+      padding: 9px 0;
+      border-bottom: 1px solid var(--x-border);
+    }
+    .modelo-features li:last-child { border-bottom: none; }
+    .modelo-features .check { color: #22c55e; font-size: 1rem; flex-shrink: 0; }
+    .modelo-features .cross { color: rgba(255,255,255,0.2); font-size: 1rem; flex-shrink: 0; }
+
+    .server-choice {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 34px 0 18px;
+    }
+    .server-pill {
+      background: rgba(26,111,255,0.08);
+      border: 1px solid rgba(26,111,255,0.25);
+      padding: 18px 22px;
+      color: rgba(255,255,255,0.72);
+    }
+    .server-pill strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 1px;
+      color: var(--x-blue-bright);
+    }
+    .server-pill.flex { background: rgba(255,195,0,0.07); border-color: rgba(255,195,0,0.25); }
+    .server-pill.flex strong { color: var(--x-gold); }
+    .server-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      margin-bottom: 10px;
+      color: var(--x-blue-bright);
+    }
+    .server-label.flex { color: var(--x-gold); }
+    .modelo-grid.planos-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .modelo-card.super { background: linear-gradient(135deg, rgba(255,195,0,0.05), rgba(8,11,18,0.97)); }
+    .modelo-card.featured-flex { border: 1px solid rgba(255,195,0,0.35); background: linear-gradient(135deg, rgba(255,195,0,0.10), rgba(8,11,18,0.95)); }
+    .flex-badge { background: var(--x-gold); color: var(--x-dark); }
+    .flex-btn { background: linear-gradient(135deg, var(--x-gold), #d99d00); color: #0b0f18; box-shadow: 0 0 30px rgba(255,195,0,0.35); }
+    @media (max-width: 860px) { .modelo-grid.planos-4, .server-choice { grid-template-columns: 1fr; } }
+
+    /* ===== CALCULADORA ===== */
+    #calculadora { padding: 100px 24px; background: var(--x-dark2); }
+    .calc-wrapper {
+      max-width: 860px;
+      margin: 56px auto 0;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--x-border);
+      overflow: hidden;
+    }
+    .calc-header {
+      background: linear-gradient(90deg, rgba(26,111,255,0.15), rgba(255,26,46,0.08));
+      padding: 24px 36px;
+      border-bottom: 1px solid var(--x-border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .calc-header h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    .calc-body { padding: 36px; }
+    .calc-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+    .calc-field label {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 8px;
+    }
+    .calc-field input, .calc-field select {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--x-border);
+      color: #fff;
+      font-family: 'Barlow', sans-serif;
+      font-size: 1rem;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    .calc-field input:focus, .calc-field select:focus { border-color: var(--x-blue); }
+    .calc-field select { cursor: pointer; }
+    .calc-field select option { background: #111827; }
+    .calc-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--x-blue), #0055cc);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 15px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 0 24px rgba(26,111,255,0.3);
+      margin-top: 8px;
+    }
+    .calc-btn:hover { box-shadow: 0 0 40px rgba(26,111,255,0.5); transform: translateY(-1px); }
+    .calc-results {
+      margin-top: 28px;
+      padding: 28px;
+      background: rgba(26,111,255,0.06);
+      border: 1px solid rgba(26,111,255,0.2);
+      display: none;
+    }
+    .calc-results.visible { display: block; }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(26,111,255,0.15);
+      margin-bottom: 20px;
+    }
+    @media (max-width: 500px) { .results-grid { grid-template-columns: 1fr; } }
+    .result-item { background: var(--x-dark2); padding: 20px; text-align: center; }
+    .result-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--x-blue-bright);
+      display: block;
+      line-height: 1;
+    }
+    .result-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 4px; display: block; }
+    .result-total {
+      text-align: center;
+      padding: 16px;
+      background: rgba(26,111,255,0.1);
+      border: 1px solid rgba(26,111,255,0.25);
+    }
+    .result-total-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--x-gold);
+    }
+    .result-total-label { font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+
+    /* ===== DIFERENCIAIS ===== */
+    #diferenciais { padding: 100px 24px; background: var(--x-dark); }
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2px;
+      background: var(--x-border);
+      margin-top: 56px;
+    }
+    .diff-card {
+      background: var(--x-dark);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .diff-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--x-blue), var(--x-red));
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .diff-card:hover { background: rgba(255,255,255,0.02); }
+    .diff-card:hover::after { transform: scaleX(1); }
+    .diff-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 4rem;
+      font-weight: 800;
+      color: rgba(26,111,255,0.12);
+      line-height: 1;
+      margin-bottom: 8px;
+      transition: color 0.3s;
+    }
+    .diff-card:hover .diff-num { color: rgba(26,111,255,0.25); }
+    .diff-icon { font-size: 1.6rem; margin-bottom: 12px; display: block; }
+    .diff-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    .diff-text { font-size: 0.9rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+    /* ===== DEPOIMENTOS ===== */
+    #depoimentos { padding: 100px 24px; background: var(--x-dark2); }
+    .dep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 56px;
+    }
+    .dep-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--x-border);
+      padding: 28px;
+      position: relative;
+      transition: all 0.3s;
+    }
+    .dep-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px; left: 24px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 5rem;
+      color: var(--x-blue);
+      opacity: 0.3;
+      line-height: 1;
+    }
+    .dep-card:hover { border-color: rgba(26,111,255,0.3); background: rgba(26,111,255,0.04); }
+    .dep-text {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      padding-top: 16px;
+    }
+    .dep-text strong { color: var(--x-blue-bright); }
+    .dep-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--x-border);
+    }
+    .dep-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--x-blue), var(--x-red));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .dep-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.5px;
+    }
+    .dep-role { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+    .dep-stars { color: var(--x-gold); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 4px; }
+
+    /* ===== PASSO A PASSO ===== */
+    #comofunciona { padding: 100px 24px; background: var(--x-dark); }
+    .steps-wrapper { max-width: 900px; margin: 56px auto 0; }
+    .step {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      margin-bottom: 0;
+      position: relative;
+    }
+    .step + .step::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: -32px;
+      width: 1px;
+      height: 32px;
+      background: linear-gradient(180deg, var(--x-blue), transparent);
+    }
+    .step-num-wrap {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      background: rgba(26,111,255,0.1);
+      border: 1px solid rgba(26,111,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+    .step-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--x-blue-bright);
+    }
+    .step-content {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--x-border);
+      padding: 24px 28px;
+      flex: 1;
+      margin-bottom: 16px;
+      transition: border-color 0.3s;
+    }
+    .step-content:hover { border-color: rgba(26,111,255,0.25); }
+    .step-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+    .step-text { font-size: 0.9rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+    .step-highlight {
+      background: rgba(26,111,255,0.08);
+      border-left: 3px solid var(--x-blue);
+      padding: 8px 14px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--x-blue-bright);
+      font-weight: 600;
+    }
+
+    /* ===== FAQ ===== */
+    #faq { padding: 100px 24px; background: var(--x-dark2); }
+    .faq-list { max-width: 800px; margin: 56px auto 0; }
+    .faq-item { border-bottom: 1px solid var(--x-border); overflow: hidden; }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      color: rgba(255,255,255,0.85);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+      gap: 16px;
+    }
+    .faq-question:hover, .faq-question.open { color: var(--x-blue-bright); }
+    .faq-arrow {
+      width: 24px; height: 24px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      transition: all 0.3s;
+      color: rgba(255,255,255,0.4);
+    }
+    .faq-question.open .faq-arrow {
+      background: var(--x-blue);
+      border-color: var(--x-blue);
+      color: #fff;
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+    .faq-answer.open { max-height: 400px; }
+    .faq-answer-inner {
+      padding: 0 0 20px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.75;
+    }
+    .faq-answer-inner strong { color: rgba(255,255,255,0.8); }
+
+    /* ===== CTA FINAL ===== */
+    #cta-final {
+      padding: 120px 24px;
+      background: linear-gradient(135deg, #080b12 0%, #0a0f1e 50%, #080b12 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta-final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(26,111,255,0.12), transparent);
+    }
+    .cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,195,0,0.1);
+      border: 1px solid rgba(255,195,0,0.3);
+      color: var(--x-gold);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      margin-bottom: 24px;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+    .cta-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.95;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .cta-headline .accent {
+      background: linear-gradient(90deg, var(--x-blue), var(--x-blue-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cta-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.5);
+      max-width: 520px;
+      margin: 0 auto 44px;
+    }
+    .cta-trust {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+    }
+    .trust-icon { color: #22c55e; }
+
+    /* FOOTER */
+    footer {
+      background: #050709;
+      padding: 32px 24px;
+      text-align: center;
+      border-top: 1px solid var(--x-border);
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.25);
+    }
+    footer strong { color: rgba(255,255,255,0.4); }
+
+    /* OTIMIZAÇÃO: ANIMATIONS - Reduzido o peso no box-shadow para evitar travamentos de GPU */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 15px rgba(26,111,255,0.3); transform: scale(1); }
+      50% { box-shadow: 0 0 25px rgba(26,111,255,0.5); transform: scale(1.02); }
+    }
+    .pulse { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ===== BOTÃO FLUTUANTE WHATSAPP + CTA MOBILE ===== */
+    .float-whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(37,211,102,0.45);
+      animation: pulseWhats 2s ease-in-out infinite;
+    }
+    .float-whatsapp::after {
+      content: 'Tire dúvidas agora';
+      position: absolute;
+      right: 74px;
+      white-space: nowrap;
+      background: rgba(8,11,18,0.95);
+      border: 1px solid var(--x-border);
+      color: rgba(255,255,255,0.8);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    @keyframes pulseWhats {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(37,211,102,0.42); }
+      50% { transform: scale(1.08); box-shadow: 0 0 42px rgba(37,211,102,0.65); }
+    }
+
+    .live-proof {
+      position: fixed;
+      left: 20px;
+      bottom: 22px;
+      z-index: 9997;
+      background: rgba(8,11,18,0.94);
+      border: 1px solid rgba(26,111,255,0.25);
+      color: rgba(255,255,255,0.78);
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+      font-size: 0.84rem;
+      max-width: 280px;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all .35s ease;
+    }
+    .live-proof.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .live-proof strong { color: var(--x-blue-bright); }
+
+    @media (max-width: 640px) {
+      .float-whatsapp { width: 58px; height: 58px; font-size: 27px; bottom: 18px; right: 16px; }
+      .float-whatsapp::after { display: none; }
+      .live-proof { left: 14px; right: 88px; bottom: 18px; max-width: none; font-size: 0.76rem; }
+    }
+
+    /* MOBILE GERAL */
+    @media (max-width: 480px) {
+      nav { padding: 14px 20px; }
+      .nav-logo { font-size: 1.3rem; }
+      .stat-item { padding: 16px 20px; }
+      .modelo-card { padding: 28px 24px; }
+      .step { flex-direction: column; gap: 12px; }
+      .step-num-wrap { width: 40px; height: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .popup-overlay { padding: 14px; }
+      .popup-container { width: 92vw; max-height: 72vh; }
+      .popup-close { width: 40px; height: 40px; top: -12px; right: -12px; font-size: 1.2rem; }
+    }
+    @media (max-width: 480px) {
+      .popup-container { width: 94vw; max-height: 68vh; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="popup-overlay" id="popup">
+  <div class="popup-particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  </div>
+  <div class="popup-container">
+    <div class="popup-close" onclick="closePopup()">✕</div>
+    <img src="https://a.imagem.app/G8z5C3.png" alt="Dr Xtreme" class="popup-image" loading="lazy" width="800" height="800">
+  </div>
+</div>
+
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+<div class="ambient ambient-3"></div>
+
+<nav>
+  <div class="nav-logo">SYSTEM <span>X</span>TREME</div>
+  <a href="https://wa.me/5516957820529?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20System%20Xtreme%20e%20entender%20como%20come%C3%A7ar%20como%20parceiro%28a%29." class="nav-cta track-lead" target="_blank">Quero ser parceiro</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">Xtreme + Virtual Play para revendedores</div>
+  <h1 class="hero-headline">
+    <span class="line1">Construa sua</span>
+    <span class="line2">Renda Recorrente</span>
+    <span class="line3">Com Estrutura Profissional</span>
+  </h1>
+  <p class="hero-sub">
+    Tenha acesso a uma <strong>estrutura profissional com dois servidores</strong>: XTREME para quem busca máxima qualidade e VIRTUAL PLAY para quem quer iniciar, escalar e aumentar margem com custo menor por ativo.
+  </p>
+  <div class="hero-btns">
+    <a href="https://wa.me/5516957820529?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20System%20Xtreme%20e%20entender%20como%20come%C3%A7ar%20como%20parceiro%28a%29." class="btn-primary pulse track-lead" target="_blank">
+      ⚡ Quero começar agora
+    </a>
+    <a href="#modelo" class="btn-secondary">
+      📊 Ver planos e preços
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">R$10 / R$20</span>
+      <span class="stat-label">Entrada única</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">R$3,50 / R$4,50</span>
+      <span class="stat-label">Custo por ativo</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2</span>
+      <span class="stat-label">Servidores disponíveis</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">+7.800</span>
+      <span class="stat-label">Conteúdos disponíveis</span>
+    </div>
+  </div>
+</section>
+
+<div class="urgency-banner">
+  ⚡ AGORA COM 2 OPÇÕES DE SERVIDOR: XTREME PARA QUALIDADE MÁXIMA E VIRTUAL PLAY PARA ESCALA COM CUSTO MENOR
+</div>
+
+<section id="problema">
+  <div class="section-inner">
+    <p class="section-tag reveal">O problema</p>
+    <h2 class="section-title reveal">Você já passou por <em>isso?</em></h2>
+    <p class="section-desc reveal">Muitos tentam empreender no digital, mas encontram barreiras que travam o crescimento. No System Xtreme, nós simplificamos a operação.</p>
+    <div class="pain-grid">
+      <div class="pain-card reveal reveal-delay-1">
+        <span class="pain-icon">💸</span>
+        <h3 class="pain-title">Investimento alto pra começar</h3>
+        <p class="pain-text">A maioria dos sistemas exige crédito antecipado e alto custo inicial, antes mesmo de ter um cliente.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-2">
+        <span class="pain-icon">📉</span>
+        <h3 class="pain-title">Estrutura instável que prejudica sua reputação</h3>
+        <p class="pain-text">Você apresenta a solução, mas a experiência falha e o cliente não volta. Uma operação séria precisa de estabilidade e suporte.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-3">
+        <span class="pain-icon">🆘</span>
+        <h3 class="pain-title">Suporte inexistente</h3>
+        <p class="pain-text">Problema aparece e você fica sem resposta. Sem suporte real, você vira o suporte do seu cliente — e perde tempo.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-1">
+        <span class="pain-icon">🔒</span>
+        <h3 class="pain-title">Painel limitado por saldo</h3>
+        <p class="pain-text">Saldo acabou, operação limitada e crescimento interrompido. O modelo certo precisa permitir escala sem travar sua rotina.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-2">
+        <span class="pain-icon">📦</span>
+        <h3 class="pain-title">Sem escalabilidade real</h3>
+        <p class="pain-text">Modelo engessado que não permite crescer de forma natural. Você bate no teto cedo demais.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-3">
+        <span class="pain-icon">🤷</span>
+        <h3 class="pain-title">Trabalhar sem estrutura profissional</h3>
+        <p class="pain-text">Sem parceria, sem rede, sem processo e sem apoio. Tudo fica no ombro de uma pessoa só.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="virada-section">
+  <p class="virada-text reveal">
+    E se existisse um modelo onde você <strong>só paga pelo que efetivamente usa</strong>, mantém sua operação ativa, conta com suporte real e ainda <strong>cresce através da sua própria rede de parceiros?</strong>
+  </p>
+</div>
+
+<section id="modelo">
+  <div class="section-inner">
+    <p class="section-tag reveal">A solução</p>
+    <h2 class="section-title reveal">Escolha seu <em>modelo</em></h2>
+    <p class="section-desc reveal">Quatro opções para diferentes momentos: Xtreme para posicionamento premium e Virtual Play para começar ou escalar com custo menor.</p>
+    
+    <div class="server-choice reveal">
+      <div class="server-pill"><strong>XTREME</strong><span>qualidade premium, estabilidade e operação principal</span></div>
+      <div class="server-pill flex"><strong>VIRTUAL PLAY</strong><span>custo menor por ativo para iniciar, testar e escalar</span></div>
+    </div>
+
+    <div class="modelo-grid planos-4">
+      <div class="modelo-card reveal reveal-delay-1">
+        <div class="server-label xtreme">Servidor Xtreme</div>
+        <div class="modelo-badge">Pré-pago</div>
+        <h3 class="modelo-name">Plano Xtreme</h3>
+        <div class="modelo-price">R$5,00</div>
+        <p class="modelo-price-label">por crédito · mínimo de 10 créditos</p>
+        <ul class="modelo-features">
+          <li><span class="check">✓</span> Ideal para quem quer controle antecipado</li>
+          <li><span class="check">✓</span> Acesso ao servidor Xtreme</li>
+          <li><span class="check">✓</span> Apps parceiros incluídos</li>
+          <li><span class="check">✓</span> Estrutura premium para clientes exigentes</li>
+          <li><span class="cross">—</span> Painel pode limitar ao acabar créditos</li>
+          <li><span class="cross">—</span> Sem rede de subrevendas</li>
+        </ul>
+        <a href="https://wa.me/5516957820529?text=Ol%C3%A1%21%20Quero%20come%C3%A7ar%20no%20Plano%20Xtreme%20Pr%C3%A9-pago." class="btn-secondary track-lead" target="_blank" style="display:block;text-align:center;width:100%;">Quero Xtreme pré-pago</a>
+      </div>
+      
+      <div class="modelo-card featured reveal reveal-delay-2">
+        <div class="server-label xtreme">Servidor Xtreme</div>
+        <div class="modelo-badge gold">⭐ Recomendado</div>
+        <h3 class="modelo-name">Plano Xtreme Pós-Pago</h3>
+        <div class="modelo-price">R$4,50</div>
+        <p class="modelo-price-label">por cliente ativo · adesão única R$20</p>
+        <ul class="modelo-features">
+          <li><span class="check">✓</span> <strong style="color:rgba(255,255,255,0.85)">Você só paga pelo que usa</strong></li>
+          <li><span class="check">✓</span> <strong style="color:rgba(255,255,255,0.85)">Painel não trava por crédito</strong></li>
+          <li><span class="check">✓</span> Crie subparceiros com sua própria margem</li>
+          <li><span class="check">✓</span> Indicado para revendedor que quer qualidade máxima</li>
+          <li><span class="check">✓</span> Vencimento fixo dia 9 do mês</li>
+          <li><span class="check">✓</span> Suporte técnico contínuo</li>
+        </ul>
+        <a href="https://wa.me/5516957820529?text=Ol%C3%A1%21%20Quero%20o%20Plano%20Xtreme%20P%C3%B3s-pago%20por%20ativos." class="btn-primary track-lead" target="_blank" style="display:block;text-align:center;width:100%;">⚡ Quero Xtreme pós-pago</a>
+      </div>
+
+      <div class="modelo-card super reveal reveal-delay-1">
+        <div class="server-label flex">Servidor Virtual Play</div>
+        <div class="modelo-badge">Entrada inteligente</div>
+        <h3 class="modelo-name">Plano Virtual Play</h3>
+        <div class="modelo-price">R$4,00</div>
+        <p class="modelo-price-label">por crédito · mínimo de 10 créditos</p>
+        <ul class="modelo-features">
+          <li><span class="check">✓</span> Custo menor para validar sua operação</li>
+          <li><span class="check">✓</span> Excelente para quem está iniciando</li>
+          <li><span class="check">✓</span> Boa opção para montar base de clientes</li>
+          <li><span class="check">✓</span> +7.800 conteúdos disponíveis na estrutura</li>
+          <li><span class="cross">—</span> Requer compra antecipada de créditos</li>
+          <li><span class="cross">—</span> Menos indicado para escala agressiva</li>
+        </ul>
+        <a href="https://wa.me/5516957820529?text=Ol%C3%A1%21%20Quero%20come%C3%A7ar%20no%20Plano%20Super%20Flex%20Pr%C3%A9-pago." class="btn-secondary track-lead" target="_blank" style="display:block;text-align:center;width:100%;">Quero Virtual Play pré-pago</a>
+      </div>
+
+      <div class="modelo-card super featured-flex reveal reveal-delay-2">
+        <div class="server-label flex">Servidor Virtual Play</div>
+        <div class="modelo-badge flex-badge">💎 Maior margem</div>
+        <h3 class="modelo-name">Virtual Play Pós-Pago</h3>
+        <div class="modelo-price">R$3,50</div>
+        <p class="modelo-price-label">por cliente ativo · adesão única R$20</p>
+        <ul class="modelo-features">
+          <li><span class="check">✓</span> <strong style="color:rgba(255,255,255,0.85)">Menor custo por ativo</strong></li>
+          <li><span class="check">✓</span> Ideal para escalar com mais margem</li>
+          <li><span class="check">✓</span> Ótimo para revendedores experientes</li>
+          <li><span class="check">✓</span> Excelente porta de entrada para novos clientes</li>
+          <li><span class="check">✓</span> Pagamento apenas dos ativos do mês</li>
+          <li><span class="check">✓</span> Suporte e orientação para operação</li>
+        </ul>
+        <a href="https://wa.me/5516957820529?text=Ol%C3%A1%21%20Quero%20o%20Plano%20Super%20Flex%20P%C3%B3s-pago%20por%20ativos." class="btn-primary flex-btn track-lead" target="_blank" style="display:block;text-align:center;width:100%;">🚀 Quero Virtual Play pós-pago</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calculadora">
+  <div class="section-inner">
+    <p class="section-tag reveal">Simulador de renda</p>
+    <h2 class="section-title reveal">Veja quanto você <em>pode ganhar</em></h2>
+    <p class="section-desc reveal">Insira seus números e descubra seu potencial de receita mensal com o modelo Xtreme.</p>
+    <div class="calc-wrapper reveal">
+      <div class="calc-header">
+        <span style="font-size:1.4rem">💰</span>
+        <h3>Calculadora de Lucro Xtreme</h3>
+      </div>
+      <div class="calc-body">
+        <div class="calc-row">
+          <div class="calc-field">
+            <label>Servidor desejado</label>
+            <select id="servidor-calc">
+              <option value="4.5">XTREME · R$4,50 por ativo</option>
+              <option value="3.5">VIRTUAL PLAY · R$3,50 por ativo</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>Preço que você cobra do cliente (R$)</label>
+            <input type="number" id="preco-cliente" value="30" min="10" max="100">
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label>Quantos clientes diretos você terá?</label>
+            <input type="number" id="clientes-diretos" value="20" min="5" max="500">
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label>Quantos subparceiros?</label>
+            <input type="number" id="num-sub" value="3" min="0" max="50">
+          </div>
+          <div class="calc-field">
+            <label>Clientes por subrevendedor</label>
+            <input type="number" id="ativos-sub" value="15" min="5" max="200">
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcular()">🚀 CALCULAR MEU LUCRO ESTIMADO</button>
+        <div class="calc-results" id="results">
+          <div class="results-grid">
+            <div class="result-item">
+              <span class="result-value" id="res-direto">R$0</span>
+              <span class="result-label">Lucro clientes diretos</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value" id="res-sub">R$0</span>
+              <span class="result-label">Lucro subparceiros</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value" id="res-custo">R$0</span>
+              <span class="result-label">Custo mensal</span>
+            </div>
+          </div>
+          <div class="result-total">
+            <div class="result-total-value" id="res-total">R$0</div>
+            <div class="result-total-label">💎 Estimativa de renda mensal líquida</div>
+          </div>
+          <p style="font-size:0.76rem;color:rgba(255,255,255,0.25);margin-top:12px;text-align:center">*Estimativa. Não inclui taxas de meios de pagamento. Resultados reais variam.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="diferenciais">
+  <div class="section-inner">
+    <p class="section-tag reveal">Por que a Xtreme</p>
+    <h2 class="section-title reveal">Infraestrutura que <em>faz diferença</em></h2>
+    <p class="section-desc reveal">Não somos mais um servidor qualquer. Nossa estrutura foi construída para que você venda com confiança e durma tranquilo.</p>
+    <div class="diff-grid">
+      <div class="diff-card reveal reveal-delay-1">
+        <div class="diff-num">01</div>
+        <span class="diff-icon">🖥️</span>
+        <h3 class="diff-title">Infraestrutura própria</h3>
+        <p class="diff-text">Infraestrutura otimizada para alta performance, com conteúdo multimídia premium organizado em estrutura própria e operação pensada para estabilidade.</p>
+      </div>
+      <div class="diff-card reveal reveal-delay-2">
+        <div class="diff-num">02</div>
+        <span class="diff-icon">🔄</span>
+        <h3 class="diff-title">Atualizações constantes</h3>
+        <p class="diff-text">Nosso sistema privado passa por otimizações frequentes. Você sempre tem acesso ao que há de mais avançado sem pagar a mais.</p>
+      </div>
+      <div class="diff-card reveal reveal-delay-3">
+        <div class="diff-num">03</div>
+        <span class="diff-icon">📱</span>
+        <h3 class="diff-title">Apps exclusivos incluídos</h3>
+        <p class="diff-text">Aplicativos parceiros e soluções compatíveis para diferentes dispositivos. Seu cliente final conta com uma experiência prática, moderna e organizada.</p>
+      </div>
+      <div class="diff-card reveal reveal-delay-1">
+        <div class="diff-num">04</div>
+        <span class="diff-icon">📈</span>
+        <h3 class="diff-title">Modelo escalável de verdade</h3>
+        <p class="diff-text">Crie sua rede de subparceiros e ganhe automático. Quanto mais cresce sua rede, mais a receita cresce sem que você precise trabalhar o dobro.</p>
+      </div>
+      <div class="diff-card reveal reveal-delay-2">
+        <div class="diff-num">05</div>
+        <span class="diff-icon">🤝</span>
+        <h3 class="diff-title">Suporte técnico ativo</h3>
+        <p class="diff-text">Equipe de suporte real, com resposta ativa. Quando você precisar, a Xtreme está lá, não te deixamos vendendo no escuro.</p>
+      </div>
+      <div class="diff-card reveal reveal-delay-3">
+        <div class="diff-num">06</div>
+        <span class="diff-icon">🔀</span>
+        <h3 class="diff-title">Duas rotas para vender mais</h3>
+        <p class="diff-text">Você pode trabalhar com Xtreme para clientes que buscam experiência premium e Virtual Play para montar base, escalar e aumentar margem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comparativo">
+  <div class="section-inner">
+    <p class="section-tag reveal">Decisão rápida</p>
+    <h2 class="section-title reveal">Qual servidor combina <em>com sua estratégia?</em></h2>
+    <p class="section-desc reveal">Você não precisa escolher no escuro. Use o Xtreme quando quiser posicionamento premium e o Virtual Play quando a prioridade for entrada acessível e escala.</p>
+    <div class="pain-grid">
+      <div class="pain-card reveal reveal-delay-1">
+        <span class="pain-icon">💎</span>
+        <h3 class="pain-title">Escolha o XTREME se...</h3>
+        <p class="pain-text">Seu foco é atender clientes mais exigentes, vender com ticket melhor e posicionar sua operação como uma opção de alta qualidade.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-2">
+        <span class="pain-icon">🚀</span>
+        <h3 class="pain-title">Escolha o VIRTUAL PLAY se...</h3>
+        <p class="pain-text">Você quer iniciar com custo menor por ativo, escalar volume, montar base rapidamente ou ter uma segunda opção forte para seu público.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-3">
+        <span class="pain-icon">🧠</span>
+        <h3 class="pain-title">Estratégia recomendada</h3>
+        <p class="pain-text">Trabalhe os dois: use o Virtual Play como porta de entrada e o Xtreme como oferta premium para clientes que querem mais qualidade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comofunciona">
+  <div class="section-inner">
+    <p class="section-tag reveal">Simples assim</p>
+    <h2 class="section-title reveal">Comece em <em>4 passos</em></h2>
+    <p class="section-desc reveal">Da decisão ao seu primeiro lucro. O caminho é direto e sem burocracia.</p>
+    <div class="steps-wrapper">
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num-wrap"><span class="step-num">01</span></div>
+        <div class="step-content">
+          <h3 class="step-title">Entre em contato e escolha seu plano</h3>
+          <p class="step-text">Fale com nossa equipe via WhatsApp ou Telegram e tire todas as dúvidas. Escolha entre o plano pré-pago (R$5/crédito) ou o pós-pago por ativos (R$4,50/ativo + adesão única de R$10).</p>
+          <div class="step-highlight">⚡ Atendimento em minutos, sem burocracia</div>
+        </div>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num-wrap"><span class="step-num">02</span></div>
+        <div class="step-content">
+          <h3 class="step-title">Receba seu painel profissional</h3>
+          <p class="step-text">Após confirmação, você recebe acesso ao seu painel com 100 créditos iniciais (plano pós-pago) para gerenciar todos os seus clientes e subparceiros de forma centralizada.</p>
+          <div class="step-highlight">📊 Painel completo e fácil de operar</div>
+        </div>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num-wrap"><span class="step-num">03</span></div>
+        <div class="step-content">
+          <h3 class="step-title">Venda com testes e comece a crescer</h3>
+          <p class="step-text">Use os testes disponíveis para converter prospects em clientes pagantes. Cada cliente satisfeito é um indicador em potencial. Crie subparceiros e multiplique sua renda passivamente.</p>
+          <div class="step-highlight">🎯 Testes liberados para prospecção ativa</div>
+        </div>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num-wrap"><span class="step-num">04</span></div>
+        <div class="step-content">
+          <h3 class="step-title">Receba sua renda sempre que seus clientes renovarem</h3>
+          <p class="step-text">Você paga apenas pelos clientes ativos no mês (dia 9) e embolsa a diferença. No pós-pago, você recebe também R$1,00 ( ou mais ) por cada ativo dos seus subparceiros.</p>
+          <div class="step-highlight">💰 Renda recorrente e previsível todo mês</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="depoimentos">
+  <div class="section-inner">
+    <p class="section-tag reveal">Prova social</p>
+    <h2 class="section-title reveal">Quem já <em>está crescendo</em></h2>
+    <p class="section-desc reveal">Parceiros reais que transformaram o modelo Xtreme em renda recorrente.</p>
+    <div class="dep-grid">
+      <div class="dep-card reveal reveal-delay-1">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">Comecei com 10 clientes e em 2 meses já tinha <strong>42 ativos</strong>. O sistema não trava, o suporte responde rápido e meu painel nunca bloqueou. Melhor decisão que tomei.</p>
+        <div class="dep-author">
+          <div class="dep-avatar">MR</div>
+          <div>
+            <div class="dep-name">Marcos R.</div>
+            <div class="dep-role">Revendedor há 5 meses · SP</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card reveal reveal-delay-2">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">Trabalhei com outros servidores antes e sempre tive dor de cabeça com cliente reclamando. No Xtreme, <strong>a estabilidade é outra coisa</strong>. Hoje tenho 3 subparceiros também.</p>
+        <div class="dep-author">
+          <div class="dep-avatar">JP</div>
+          <div>
+            <div class="dep-name">João P.</div>
+            <div class="dep-role">Revendedor há 8 meses · MG</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card reveal reveal-delay-3">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">O modelo pós-pago por ativos foi o que me convenceu. <strong>Pago só pelo que uso</strong>, não fico com crédito parado. Já faturei mais de R$1.200 no terceiro mês.</p>
+        <div class="dep-author">
+          <div class="dep-avatar">FS</div>
+          <div>
+            <div class="dep-name">Fernanda S.</div>
+            <div class="dep-role">Revendedora há 3 meses · RJ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="section-inner">
+    <p class="section-tag reveal">Quem somos</p>
+    <h2 class="section-title reveal">Conheça o <em>System Xtreme</em></h2>
+    <p class="section-desc reveal">
+      O System Xtreme evoluiu para uma operação com duas frentes: o servidor Xtreme como estrutura principal premium e o Virtual Play como opção estratégica para entrada, volume e escala.
+    </p>
+    <div class="pain-grid">
+      <div class="pain-card reveal reveal-delay-1">
+        <span class="pain-icon">🚀</span>
+        <h3 class="pain-title">Tecnologia própria</h3>
+        <p class="pain-text">Infraestrutura otimizada, monitorada e pensada para entregar uma operação mais estável e profissional.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-2">
+        <span class="pain-icon">🛡️</span>
+        <h3 class="pain-title">Operação segura</h3>
+        <p class="pain-text">Modelo inteligente para quem quer atuar com mais organização, previsibilidade e crescimento sustentável.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-3">
+        <span class="pain-icon">📈</span>
+        <h3 class="pain-title">Escalabilidade real</h3>
+        <p class="pain-text">Estrutura preparada para expansão com rede de parceiros, suporte contínuo e modelo pós-pago por ativos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section-inner">
+    <p class="section-tag reveal">Dúvidas frequentes</p>
+    <h2 class="section-title reveal">Tudo que você <em>precisa saber</em></h2>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Qual a diferença entre revendedor e subrevendedor?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">O <strong>revendedor principal</strong> paga R$4,50 por ativo e pode criar subparceiros que pagam R$5,50 ou mais por ativo. A diferença de R$1,00 ou mais fica de responsabilidade do revenda principal escolher seu modo de recebimento do seu subrevenda. Quanto mais subparceiros ativos, maior sua renda passiva.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Preciso comprar créditos antecipados no pós-pago?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner"><strong>Não.</strong> No modelo pós-pago por ativos, você só paga pelos clientes que estão ativos no mês. Sem crédito antecipado, sem risco de saldo parado, sem limite no painel. É pagar pelo que usa, quando fecha o mês todo dia 9.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Quais dispositivos são compatíveis?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">O sistema funciona em <strong>Fire TV, Fire Stick, TV Box, Android TV, Smart TVs compatíveis, celulares Android e iPhone, além de computadores</strong>. Cobertura total para qualquer perfil de cliente.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          O mínimo de 5 clientes ativos é obrigatório?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">É um <strong>compromisso de engajamento</strong>, não uma multa. Esse mínimo garante que os recursos investidos em tecnologia e estabilidade do servidor se mantenham — e que ninguém use o painel apenas para consumo pessoal. Quem vende com seriedade atinge esse número facilmente nos primeiros dias.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          O que acontece se o pagamento atrasar?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">O painel fica suspenso temporariamente até a regularização. Por isso, <strong>mantenha o vencimento (dia 9) em dia</strong>. Comunicamos com antecedência e sempre há abertura para resolver situações pontuais. Transparência total no processo.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Como funciona o suporte técnico?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">O suporte é feito via WhatsApp e Telegram com resposta ativa. Eventualmente em dias de eventos ou jogos importantes, os testes podem ser limitados para proteger a estabilidade de quem já é cliente, e você é avisado com antecedência. Nossa prioridade é que sua operação não pare.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta-final">
+  <div style="position:relative;z-index:1">
+    <div class="reveal"><span class="cta-badge">🔥 Última chamada</span></div>
+    <h2 class="cta-headline reveal">
+      Sua estrutura <br><span class="accent">profissional começa</span><br>com R$10
+    </h2>
+    <p class="cta-sub reveal">Adesão única. Painel profissional. Suporte real. Modelo escalável. Comece com uma estrutura mais séria.</p>
+    <div class="reveal">
+      <a href="https://wa.me/5516957820529?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20System%20Xtreme%20e%20entender%20como%20come%C3%A7ar%20como%20parceiro%28a%29." class="btn-primary pulse track-lead" target="_blank" style="font-size:1.1rem;padding:18px 48px">
+        ⚡ QUERO SER PARCEIRO SYSTEM XTREME
+      </a>
+    </div>
+    <div class="cta-trust reveal">
+      <span class="trust-item"><span class="trust-icon">✓</span> Sem mensalidade fixa</span>
+      <span class="trust-item"><span class="trust-icon">✓</span> Painel profissional incluso</span>
+      <span class="trust-item"><span class="trust-icon">✓</span> Suporte técnico ativo</span>
+      <span class="trust-item"><span class="trust-icon">✓</span> Renda recorrente real</span>
+    </div>
+  </div>
+</section>
+
+<div class="live-proof" id="live-proof">🔥 <strong>Novo parceiro</strong> acabou de solicitar informações sobre o System Xtreme.</div>
+<a href="https://wa.me/5516957820529?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20System%20Xtreme%20e%20entender%20como%20come%C3%A7ar%20como%20parceiro%28a%29." class="float-whatsapp track-lead" target="_blank" aria-label="Falar no WhatsApp">
+  💬
+</a>
+
+<footer>
+  <strong>SYSTEM XTREME</strong> — Plataforma de Distribuição Digital · Ecossistema profissional<br>
+  <span style="display:block;margin-top:8px">© 2026 System Xtreme. Todos os direitos reservados.</span>
+</footer>
+
+<script>
+  // POPUP
+  function showPopup() {
+    const popup = document.getElementById('popup');
+    popup.classList.add('active');
+  }
+
+  function closePopup() {
+    const popup = document.getElementById('popup');
+    popup.classList.remove('active');
+  }
+
+  // Mostrar popup após 5 segundos
+  setTimeout(showPopup, 5000);
+
+  // Fechar popup ao clicar fora
+  document.getElementById('popup').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closePopup();
+    }
+  });
+
+  // CALCULADORA
+  function calcular() {
+    const preco = parseFloat(document.getElementById('preco-cliente').value) || 0;
+    const diretos = parseInt(document.getElementById('clientes-diretos').value) || 0;
+    const subs = parseInt(document.getElementById('num-sub').value) || 0;
+    const ativosSub = parseInt(document.getElementById('ativos-sub').value) || 0;
+
+    const custoPorAtivo = parseFloat(document.getElementById('servidor-calc').value) || 4.50;
+    const lucroSub = 1.00;
+
+    const lucroPorCliente = preco - custoPorAtivo;
+    const lucroDirecto = lucroPorCliente * diretos;
+    const lucroSubTotal = lucroSub * subs * ativosSub;
+    const custoTotal = custoPorAtivo * diretos;
+    const total = lucroDirecto + lucroSubTotal;
+
+    document.getElementById('res-direto').textContent = 'R$' + lucroDirecto.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    document.getElementById('res-sub').textContent = 'R$' + lucroSubTotal.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    document.getElementById('res-custo').textContent = 'R$' + custoTotal.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    document.getElementById('res-total').textContent = 'R$' + total.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+    const results = document.getElementById('results');
+    results.classList.add('visible');
+    results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    trackEvent('CompleteRegistration');
+  }
+
+  // FAQ
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('open'));
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    if (!isOpen) {
+      btn.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // EVENTOS DE CONVERSÃO (Meta Pixel com segurança)
+  function trackEvent(eventName) {
+    try {
+      if (typeof fbq === 'function') fbq('track', eventName);
+    } catch (e) {}
+  }
+
+  document.querySelectorAll('.track-lead').forEach(link => {
+    link.addEventListener('click', () => trackEvent('Lead'));
+  });
+
+  // Scroll 50% = ViewContent
+  let scrollTracked = false;
+  window.addEventListener('scroll', () => {
+    if (!scrollTracked) {
+      const scrolled = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+      if (scrolled >= 0.5) {
+        scrollTracked = true;
+        trackEvent('ViewContent');
+      }
+    }
+  });
+
+  // Prova social discreta
+  const liveProof = document.getElementById('live-proof');
+  const proofMessages = [
+    '🔥 <strong>Novo parceiro</strong> acabou de solicitar informações sobre o System Xtreme.',
+    '⚡ <strong>Ativação em análise</strong> para um novo painel profissional.',
+    '💬 <strong>Revendedor interessado</strong> iniciou conversa pelo WhatsApp.',
+    '📈 <strong>Novo contato</strong> está avaliando o modelo pós-pago por ativos.'
+  ];
+  let proofIndex = 0;
+
+  function showLiveProof() {
+    if (!liveProof) return;
+    liveProof.innerHTML = proofMessages[proofIndex % proofMessages.length];
+    liveProof.classList.add('visible');
+    setTimeout(() => liveProof.classList.remove('visible'), 5200);
+    proofIndex++;
+  }
+
+  setTimeout(showLiveProof, 9000);
+  setInterval(showLiveProof, 18000);
+
+</script>
+</body>
+</html>
